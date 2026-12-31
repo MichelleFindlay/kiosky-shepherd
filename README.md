@@ -205,6 +205,10 @@ hot or failing batteries are now reported too; untick them under
 Server → Settings → Alerts if you only want offline alerts. Uploading files by
 hand: copy every file, as usual, keeping `config/config.php` and `storage/`.
 
+**1.8.1** has no database or policy changes. It goes with Kiosky 1.8.1, which fixes
+tablets not waking from the screen schedule or the **Wake the screen** command; see
+[Screen schedule](#screen-schedule) for Fire tablets.
+
 **1.8.0** adds `sql/migrations/007_rollouts.sql` (applied automatically) for
 spreading a release over hours and pausing it when tablets report it crashing (see
 [Staged rollouts](#staged-rollouts)), and new policy settings (shared tablets, MQTT,
@@ -625,6 +629,15 @@ to 07:00, in the tablet's own time), with touch or motion to wake, and can dim i
 for part of the day or when idle. **Screensaver and sound** add a clock screensaver
 (or a page of your own), a volume and quiet hours. They need Kiosky 1.7.0 or later
 (§5.2 of the protocol); older versions ignore them.
+
+Fire tablets on Fire OS 8 don't let apps dismiss the lock screen, so a tablet that
+really went to sleep can light up on the lock screen and go dark again. If Kiosky
+isn't the device owner, turn the lock screen off once over adb:
+
+```
+adb shell locksettings set-disabled true
+adb reboot
+```
 
 ## Home Assistant
 
